@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buzz Buddy - BAC Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍺 Buzz Buddy</h1>
+            <p class="disclaimer">Educational purposes only. Do not drive under the influence.</p>
+        </header>
+
+        <div class="main-content">
+            <!-- User Information Section -->
+            <section class="user-info">
+                <h2>Personal Information</h2>
+                <div class="input-group">
+                    <label for="gender">Gender:</label>
+                    <select id="gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="weight">Weight (lbs):</label>
+                    <input type="number" id="weight" min="50" max="500" value="150">
+                </div>
+            </section>
+
+            <!-- Drink Selection Section -->
+            <section class="drink-selection">
+                <h2>Add a Drink</h2>
+                <div class="drink-buttons">
+                    <button class="drink-btn" data-drink="beer">
+                        <span class="emoji">🍺</span>
+                        <span>Beer</span>
+                    </button>
+                    <button class="drink-btn" data-drink="wine">
+                        <span class="emoji">🍷</span>
+                        <span>Wine</span>
+                    </button>
+                    <button class="drink-btn" data-drink="mixed">
+                        <span class="emoji">🍸</span>
+                        <span>Mixed Drink</span>
+                    </button>
+                </div>
+
+                <!-- Drink Customization -->
+                <div class="drink-customization">
+                    <div class="customize-section" id="beer-customize">
+                        <h3>Beer Settings</h3>
+                        <div class="input-group">
+                            <label for="beer-volume">Volume (oz):</label>
+                            <input type="number" id="beer-volume" value="12" step="0.1" min="1" max="32">
+                        </div>
+                        <div class="input-group">
+                            <label for="beer-abv">ABV (%):</label>
+                            <input type="number" id="beer-abv" value="5.0" step="0.1" min="0.1" max="20">
+                        </div>
+                    </div>
+
+                    <div class="customize-section" id="wine-customize">
+                        <h3>Wine Settings</h3>
+                        <div class="input-group">
+                            <label for="wine-volume">Volume (oz):</label>
+                            <input type="number" id="wine-volume" value="5" step="0.1" min="1" max="16">
+                        </div>
+                        <div class="input-group">
+                            <label for="wine-abv">ABV (%):</label>
+                            <input type="number" id="wine-abv" value="12.0" step="0.1" min="0.1" max="20">
+                        </div>
+                    </div>
+
+                    <div class="customize-section" id="mixed-customize">
+                        <h3>Mixed Drink Settings</h3>
+                        <div class="input-group">
+                            <label for="mixed-volume">Volume (oz):</label>
+                            <input type="number" id="mixed-volume" value="8" step="0.1" min="1" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="mixed-abv">ABV (%):</label>
+                            <input type="number" id="mixed-abv" value="20.0" step="0.1" min="0.1" max="50">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Current BAC Display -->
+            <section class="current-bac">
+                <h2>Current BAC</h2>
+                <div class="bac-display">
+                    <span id="current-bac-value">0.000</span>
+                    <span class="bac-status" id="bac-status">Sober</span>
+                </div>
+                <div class="driving-prediction" id="driving-prediction">
+                    <div class="prediction-text">Time to 0.08 limit:</div>
+                    <div class="prediction-time" id="prediction-time">--</div>
+                </div>
+                
+                <!-- Ride Sharing Section -->
+                <div class="ride-sharing">
+                    <h3>🚗 Get a Safe Ride</h3>
+                    <div class="ride-buttons">
+                        <a href="uber://" class="ride-btn uber-btn" onclick="this.href='https://uber.com'">
+                            <span>📱 Uber</span>
+                        </a>
+                        <a href="lyft://" class="ride-btn lyft-btn" onclick="this.href='https://lyft.com'">
+                            <span>🚖 Lyft</span>
+                        </a>
+                    </div>
+                    <p class="ride-message">Don't risk it. Get home safely.</p>
+                </div>
+            </section>
+
+            <!-- Drink Log Section -->
+            <section class="drink-log">
+                <h2>Drink Log</h2>
+                <div class="log-container">
+                    <div id="drink-list" class="drink-list">
+                        <p class="no-drinks">No drinks logged yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAC Graph Section -->
+            <section class="bac-graph">
+                <h2>BAC Over Time</h2>
+                <div class="chart-container">
+                    <canvas id="bacChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
